@@ -1,0 +1,127 @@
+
+.water-bottle-game {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CLICK ME BUTTON */
+.water-bottle-game .jump-button {
+  position: absolute;
+  top: calc(40% + 10cm);
+  padding: 4px 8px;
+  margin-left: -1cm;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* COMPLETE DOG + CHAIN + IMAGE */
+.drag-scene {
+  position: absolute;
+  top: 45%;
+
+  display: flex;
+  align-items: center;
+  width: max-content;
+
+  z-index: 20;
+  pointer-events: none;
+
+  animation-duration: 5s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* LEFT TO RIGHT */
+.drag-scene.left-to-right {
+  flex-direction: row;
+  animation-name: walkAcross;
+}
+
+/* RIGHT TO LEFT */
+.drag-scene.right-to-left {
+  flex-direction: row-reverse;
+  animation-name: walkBack;
+}
+
+/* PICTURE */
+.dragged-image {
+  width: 9cm;
+  height: 8cm;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* CHAIN */
+.drag-chain {
+  width: 100px;
+  height: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  flex-shrink: 0;
+}
+
+.chain-link {
+  width: 13px;
+  height: 7px;
+
+  border: 2px solid #555;
+  border-radius: 50%;
+
+  background: #aaa;
+  transform: rotate(-25deg);
+}
+
+/* DOG */
+.dog-animation {
+  width: 160px;
+  height: 140px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* WALKING DOG GIF */
+.drag-dog {
+  display: block;
+  width: 150px;
+  height: 130px;
+  object-fit: contain;
+}
+
+/* DOG DIRECTION */
+.drag-scene.right-to-left .drag-dog {
+  transform: scaleX(-1);
+}
+
+/* LEFT TO RIGHT */
+@keyframes walkAcross {
+  from {
+    left: -550px;
+  }
+
+  to {
+    left: calc(100% + 550px);
+  }
+}
+
+/* RIGHT TO LEFT */
+@keyframes walkBack {
+  from {
+    left: calc(100% + 550px);
+  }
+
+  to {
+    left: -550px;
+  }
+}

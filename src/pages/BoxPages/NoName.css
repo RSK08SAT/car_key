@@ -1,0 +1,1300 @@
+/* =========================================================
+   MAIN CONTAINER - 6 TOP + 6 BOTTOM
+========================================================= */
+
+.hidden-doors {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+
+  align-items: center;
+  justify-items: center;
+
+  column-gap: 18px;
+  row-gap: 15px;
+
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+
+  box-sizing: border-box;
+  padding: 55px 25px 20px;
+
+  overflow: hidden;
+  background: #000000;
+}
+
+/* =========================================================
+   INDIVIDUAL DOOR
+========================================================= */
+
+.hidden-door {
+  position: relative;
+  width: 100%;
+  max-width: 170px;
+  min-width: 0;
+
+  height: 100%;
+  max-height: 330px;
+  min-height: 0;
+
+  padding: 0 0 22px;
+  border: 0;
+  background: transparent;
+
+  color: #ffffff;
+  cursor: pointer;
+
+  opacity: 0;
+  transition: opacity 0.25s ease;
+
+  perspective: 900px;
+}
+
+.hidden-door:hover,
+.hidden-door:focus-visible {
+  opacity: 1;
+}
+
+/* METALLIC FRAME */
+
+.hidden-door-frame {
+  display: block;
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 9px;
+  box-sizing: border-box;
+
+  border: 5px solid #AEB4BB;
+  border-bottom-width: 9px;
+
+  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+
+  background: #000000;
+
+  box-shadow:
+    0 0 0 2px #424850,
+    0 0 25px rgba(174, 180, 187, 0.22);
+}
+
+/* DOOR PANEL */
+
+.hidden-door-panel {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  box-sizing: border-box;
+
+  border: 3px solid #AEB4BB;
+
+  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+
+  background: linear-gradient(
+    135deg,
+    #D5D9DE,
+    #777D85 55%,
+    #555C65
+  );
+
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+
+  transform-origin: right center;
+
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  backface-visibility: visible;
+}
+
+/* DOOR NUMBER */
+
+.hidden-door-number {
+  position: absolute;
+  top: calc(7% - 0.5cm);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #FFFFFF;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  text-shadow: 0 2px 5px #000000;
+}
+
+/* OPEN DOOR ON HOVER */
+
+.hidden-door:hover .hidden-door-panel,
+.hidden-door:focus-visible .hidden-door-panel {
+  transform: rotateY(-68deg);
+}
+
+/* ARCH WINDOW */
+
+.hidden-door-window {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+
+  width: 64%;
+  height: 34%;
+
+  box-sizing: border-box;
+
+  border: 4px solid #AEB4BB;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+
+  background: linear-gradient(
+    135deg,
+    #E5E9ED,
+    #AEB4BB 50%,
+    #626B75
+  );
+
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.2),
+    0 0 12px rgba(213, 217, 222, 0.2);
+}
+
+/* DOOR KNOB */
+
+.hidden-door-knob {
+  position: absolute;
+  top: 58%;
+  left: 12%;
+
+  width: 13px;
+  height: 13px;
+
+  border: 2px solid #D5D9DE;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #E5E9ED,
+    #777D85
+  );
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* DOOR CAPTION */
+
+.hidden-door-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  color: #D5D9DE;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   OTHER DOOR PAGE
+========================================================= */
+
+.hidden-door-page {
+  display: grid;
+
+  width: 100%;
+  min-height: 100vh;
+
+  box-sizing: border-box;
+
+  place-items: center;
+  align-content: center;
+
+  overflow: hidden;
+
+  background: #000000;
+  color: #f5f0e8;
+
+  text-align: center;
+
+  animation: hidden-page-enter 0.7s ease-out both;
+}
+
+/* =========================================================
+   DOOR 5
+========================================================= */
+
+.door-five-page {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  place-items: center;
+  background: #000;
+}
+
+/* =========================================================
+   DOOR 7 LAYOUT
+========================================================= */
+
+.door-seven-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  position: fixed;
+  inset: 18px;
+  z-index: 0;
+
+  gap: 18px;
+  background: #000;
+}
+
+/* QUIZ PANELS */
+
+.quiz-panel {
+  position: relative;
+  min-width: 0;
+
+  border: 2px solid #596174;
+}
+
+.quiz-panel-left {
+  overflow: hidden;
+}
+
+.quiz-panel-right {
+  background: #000;
+}
+
+/* =========================================================
+   BORDER SVG
+========================================================= */
+
+.quiz-border-animation {
+  position: absolute;
+  inset: -2px;
+
+  z-index: 2;
+
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* STATIONARY TRACK */
+
+.quiz-border-track {
+  fill: none;
+
+  stroke: #30343b;
+  stroke-width: 1.5;
+
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* CONNECTED MOVING GLOW LINE */
+
+.quiz-border-glow {
+  fill: none;
+
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 42 358;
+  stroke-dashoffset: 42;
+
+  vector-effect: non-scaling-stroke;
+
+  transition: stroke 0.7s ease;
+}
+
+/* =========================================================
+   ANT - ALWAYS RED
+========================================================= */
+
+.quiz-ant {
+  fill: #ff2929;
+  stroke: #650000;
+  stroke-width: 0.45;
+
+  transform-box: fill-box;
+  transform-origin: center;
+
+  filter: drop-shadow(
+    0 0 1.5px rgba(255, 40, 40, 0.8)
+  );
+}
+
+.ant-body {
+  fill: #ff2929;
+  stroke: #650000;
+  stroke-width: 0.5;
+}
+
+.ant-head {
+  fill: #e60000;
+  stroke: #650000;
+  stroke-width: 0.5;
+}
+
+.ant-antenna {
+  fill: none;
+  stroke: #650000;
+  stroke-width: 0.55;
+  stroke-linecap: round;
+}
+
+.ant-leg {
+  fill: none;
+  stroke: #650000;
+  stroke-width: 0.65;
+  stroke-linecap: round;
+
+  transform-box: fill-box;
+  transform-origin: center;
+
+  animation: ant-leg-walk 0.18s ease-in-out infinite alternate;
+}
+
+.ant-leg-two,
+.ant-leg-five {
+  animation-delay: 0.09s;
+}
+
+@keyframes ant-leg-walk {
+  from {
+    transform: rotate(-25deg);
+  }
+
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+/* =========================================================
+   QUIZ CONTENT
+========================================================= */
+
+.quiz-card {
+  position: absolute;
+
+  top: 38%;
+  left: 50%;
+
+  z-index: 3;
+
+  width: min(90%, 560px);
+
+  color: #f5f0e8;
+  text-align: center;
+
+  transform: translate(-50%, -50%);
+}
+
+.quiz-label {
+  color: #4fbf33;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.quiz-card h2 {
+  margin: 14px 0 24px;
+
+  color: #f5f0e8;
+
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 5vw, 48px);
+}
+
+/* QUIZ OPTIONS */
+
+.quiz-options {
+  position: static;
+  min-height: 120px;
+}
+
+/* YES / NO BUTTONS */
+
+.quiz-answer {
+  position: fixed;
+
+  padding: 11px 22px;
+
+  border: 1px solid #4fbf33;
+  border-radius: 4px;
+
+  background: #10131d;
+  color: #4fbf33;
+
+  cursor: pointer;
+
+  font: inherit;
+  font-weight: 800;
+
+  transition:
+    left 0.18s ease,
+    top 0.18s ease;
+}
+
+.quiz-yes {
+  transform: translate(-135%, -50%);
+}
+
+.quiz-no {
+  top: calc(38% + 100px);
+  left: 50%;
+
+  transform: translate(35%, -50%);
+}
+
+.quiz-answer:hover,
+.quiz-answer:focus-visible {
+  background: #335a36;
+
+  box-shadow:
+    0 0 16px rgba(48, 190, 46, 0.35);
+}
+
+/* =========================================================
+   DOOR 5 SEARCH FORM
+========================================================= */
+
+.door-five-search {
+  position: absolute;
+
+  top: 2cm;
+  left: 20px;
+
+  display: flex;
+
+  width: min(90vw, 520px);
+  gap: 10px;
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.door-five-search:hover,
+.door-five-search:focus-within {
+  opacity: 1;
+}
+
+/* SEARCH INPUT */
+
+.door-five-search input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 12px 14px;
+
+  border: 1px solid #32ae29;
+  border-radius: 4px;
+
+  outline: none;
+
+  background: #10131d;
+  color: #f5f0e8;
+
+  font: inherit;
+}
+
+.door-five-search input:focus {
+  border-color: #2bce4c;
+
+  box-shadow:
+    0 0 12px rgba(89, 211, 24, 0.3);
+}
+
+/* SEARCH BUTTON */
+
+.door-five-search button {
+  padding: 12px 16px;
+
+  border: 1px solid #34d026;
+  border-radius: 4px;
+
+  background: #211b1b;
+  color: #4fbf33;
+
+  cursor: pointer;
+
+  font: inherit;
+  font-weight: 700;
+}
+
+.door-five-search button:hover,
+.door-five-search button:focus-visible {
+  background: #335a36;
+
+  box-shadow:
+    0 0 16px rgba(48, 190, 46, 0.35);
+}
+
+/* SEARCH RESULT */
+
+.door-five-result {
+  position: absolute;
+
+  top: 54px;
+  left: 0;
+
+  width: min(90vw, 520px);
+
+  margin: 0;
+  padding: 12px 0;
+
+  border: 0;
+
+  background: transparent;
+  color: #4fbf33;
+
+  line-height: 1.4;
+}
+
+.door-five-result-line {
+  display: block;
+}
+
+/* =========================================================
+   OTHER DOOR PAGE CONTENT
+========================================================= */
+
+.hidden-door-label {
+  color: #AEB4BB;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.hidden-door-page h2 {
+  margin: 14px 0 26px;
+
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 6vw, 58px);
+}
+
+/* RETURN BUTTON */
+
+.hidden-door-back {
+  padding: 10px 18px;
+
+  border: 1px solid #AEB4BB;
+  border-radius: 4px;
+
+  background: rgba(20, 20, 20, 0.75);
+  color: #D5D9DE;
+
+  cursor: pointer;
+  font: inherit;
+}
+
+.hidden-door-back:hover,
+.hidden-door-back:focus-visible {
+  background: #424850;
+
+  box-shadow:
+    0 0 20px rgba(174, 180, 187, 0.25);
+}
+
+/* PAGE ANIMATION */
+
+@keyframes hidden-page-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .hidden-doors {
+    column-gap: 10px;
+    row-gap: 10px;
+    padding: 50px 15px 15px;
+  }
+
+  .hidden-door {
+    max-height: 280px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 560px) {
+  .hidden-doors {
+    column-gap: 5px;
+    row-gap: 8px;
+    padding: 45px 8px 10px;
+  }
+
+  .hidden-door {
+    max-height: 220px;
+    padding-bottom: 18px;
+  }
+
+  .hidden-door-frame {
+    padding: 5px;
+    border-width: 3px;
+    border-bottom-width: 6px;
+  }
+
+  .hidden-door-panel {
+    border-width: 2px;
+  }
+
+  .hidden-door-number {
+    font-size: 15px;
+  }
+
+  .hidden-door-caption {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hidden-door-panel,
+  .hidden-door-page {
+    transition: none;
+    animation: none;
+  }
+
+  .quiz-ant,
+  .ant-leg {
+    animation: none;
+  }
+
+  .quiz-border-glow {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   DOOR 8 - CIRCULAR CAROUSEL PAGE
+========================================================= */
+
+.door-eight-page {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 76px 34px 34px;
+
+  overflow: hidden;
+
+  background: #000000;
+  color: #4fbf33;
+  font-family: inherit;
+}
+
+.door-eight-topline {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #4fbf33;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.door-eight-caption {
+  color: rgba(79, 191, 51, 0.58);
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.door-eight-back {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  z-index: 20;
+
+  min-width: 92px;
+  padding: 10px 18px;
+
+  border: 1px solid #4fbf33;
+  border-radius: 4px;
+
+  outline: none;
+
+  background: #000000;
+  color: #4fbf33;
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.door-eight-back:hover,
+.door-eight-back:focus-visible {
+  background: #4fbf33;
+  color: #000000;
+
+  box-shadow:
+    0 0 18px rgba(79, 191, 51, 0.35);
+}
+
+/* CAROUSEL CONTAINER */
+
+.door-eight-carousel {
+  position: relative;
+
+  width: min(100%, 1200px);
+  height: min(66vh, 620px);
+  min-height: 360px;
+
+  flex: 0 1 auto;
+  margin: 0 auto;
+}
+
+.door-eight-hint {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+
+  margin: 0;
+
+  transform: translateX(-50%);
+
+  color: rgba(79, 191, 51, 0.58);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   CIRCULAR CAROUSEL BASE
+========================================================= */
+
+.circular-carousel {
+  --cc-fade: #000000;
+  --cc-radius: 12px;
+  --cc-inner: 0.4;
+
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  outline: none;
+
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.circular-carousel[data-axis='x'] {
+  touch-action: pan-x;
+}
+
+.circular-carousel[data-draggable] {
+  cursor: grab;
+}
+
+.circular-carousel[data-dragging] {
+  cursor: grabbing;
+}
+
+.circular-carousel:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgba(79, 191, 51, 0.45);
+}
+
+/* =========================================================
+   CAROUSEL VIEW
+   BOTTOM SPACE RESERVED FOR ROLL BUTTON
+========================================================= */
+
+.circular-carousel__view {
+  position: absolute;
+
+  inset: 0 0 65px;
+
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.circular-carousel[data-shape='wheel']
+.circular-carousel__view {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+}
+
+.circular-carousel[data-shape='panorama']
+.circular-carousel__view {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 9%,
+    #000 91%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 9%,
+    #000 91%,
+    transparent
+  );
+}
+
+/* =========================================================
+   3D CAROUSEL STRUCTURE
+========================================================= */
+
+.circular-carousel__stage,
+.circular-carousel__camera,
+.circular-carousel__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform-style: preserve-3d;
+}
+
+.circular-carousel__stage {
+  width: 0;
+  height: 0;
+}
+
+.circular-carousel__camera,
+.circular-carousel__ring {
+  width: 0;
+  height: 0;
+}
+
+.circular-carousel__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  transform-style: preserve-3d;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.circular-carousel__tile {
+  position: absolute;
+
+  transform-style: preserve-3d;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================================
+   IMAGE FRAME
+========================================================= */
+
+.circular-carousel__frame {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  background: #101010;
+
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(79, 191, 51, 0.08);
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* IMAGE */
+
+.circular-carousel__photo {
+  position: absolute;
+
+  display: block;
+
+  max-width: none;
+
+  object-fit: cover;
+
+  pointer-events: none;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* LEAVING IMAGE */
+
+.circular-carousel__photo--leaving {
+  animation: cc-photo-leave 700ms ease both;
+}
+
+/* INNER SHADE */
+
+.circular-carousel__inner {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, var(--cc-inner));
+
+  pointer-events: none;
+}
+
+/* DEPTH SHADE */
+
+.circular-carousel__shade {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.03),
+      rgba(0, 0, 0, 0.2)
+    ),
+    rgba(0, 0, 0, var(--cc-depth, 0));
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   ROLL BUTTON AREA
+========================================================= */
+
+.circular-carousel__controls {
+  position: absolute;
+
+  bottom: 5px;
+  left: 0;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 52px;
+}
+
+/* ROLL BUTTON */
+
+.circular-carousel__roll-button {
+  min-width: 135px;
+
+  padding: 12px 30px;
+
+  border: 1px solid #4fbf33;
+  border-radius: 4px;
+
+  background: #000000;
+  color: #4fbf33;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* ROLL HOVER */
+
+.circular-carousel__roll-button:hover:not(:disabled) {
+  background: #4fbf33;
+  color: #000000;
+
+  box-shadow:
+    0 0 12px rgba(79, 191, 51, 0.5),
+    0 0 28px rgba(79, 191, 51, 0.2);
+
+  transform: scale(1.05);
+}
+
+/* ROLL CLICK */
+
+.circular-carousel__roll-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* ROLL DISABLED */
+
+.circular-carousel__roll-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   CAROUSEL CAPTION
+========================================================= */
+
+.circular-carousel__caption {
+  position: absolute;
+
+  right: 4%;
+  bottom: 16px;
+  left: 4%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  color: #f5f0e8;
+
+  pointer-events: none;
+}
+
+.circular-carousel__title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.circular-carousel__subtitle {
+  color: rgba(245, 240, 232, 0.55);
+
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   IMAGE COUNTER
+========================================================= */
+
+.circular-carousel__count,
+.circular-carousel__digits {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 4px;
+
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.circular-carousel__digit {
+  display: inline-block;
+
+  height: 1em;
+  overflow: hidden;
+}
+
+.circular-carousel__reel {
+  display: flex;
+  flex-direction: column;
+
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.circular-carousel__reel > span {
+  height: 1em;
+  line-height: 1em;
+}
+
+.circular-carousel__slash {
+  opacity: 0.45;
+}
+
+/* =========================================================
+   ACCESSIBILITY LIVE TEXT
+========================================================= */
+
+.circular-carousel__live {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   IMAGE TRANSITION
+========================================================= */
+
+@keyframes cc-photo-leave {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+/* =========================================================
+   MOBILE CAROUSEL
+========================================================= */
+
+@media (max-width: 700px) {
+  .door-eight-page {
+    padding: 72px 10px 52px;
+  }
+
+  .door-eight-topline {
+    top: 22px;
+    left: 14px;
+
+    gap: 8px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .door-eight-back {
+    top: 14px;
+    right: 14px;
+
+    min-width: 74px;
+    padding: 9px 12px;
+
+    font-size: 10px;
+  }
+
+  .door-eight-carousel {
+    width: 100%;
+    height: 58vh;
+    min-height: 300px;
+  }
+
+  .circular-carousel__view {
+    inset: 0 0 62px;
+  }
+
+  .circular-carousel__controls {
+    bottom: 4px;
+    height: 50px;
+  }
+
+  .circular-carousel__roll-button {
+    min-width: 120px;
+    padding: 11px 24px;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .door-eight-hint {
+    bottom: 18px;
+
+    width: calc(100% - 24px);
+
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-carousel__photo--leaving,
+  .circular-carousel__reel {
+    animation: none;
+    transition: none;
+  }
+
+  .circular-carousel__roll-button {
+    transition: none;
+  }
+}
